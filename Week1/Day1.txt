@@ -1,1 +1,303 @@
-Day1
+# **Week 1 – Day 1: OOP Fundamentals – Classes & Objects**
+
+## **1. What is OOP?**
+
+**Object-Oriented Programming (OOP)** is a programming paradigm that organizes programs around objects rather than only functions and logic.
+
+An object contains:
+
+- **State:** Data or properties.
+- **Behavior:** Actions or methods.
+- **Identity:** Distinguishes one object from another.
+
+Example: A car.
+
+| State | Behavior   |
+| ----- | ---------- |
+| Brand | Start      |
+| Color | Accelerate |
+| Speed | Brake      |
+
+**Advantages of OOP:**
+
+- Code reusability.
+- Modularity.
+- Maintainability.
+- Data protection.
+- Easier application development.
+
+## **2. What is a Class?**
+
+A class is a blueprint or template used to create objects.
+
+It defines:
+
+- Instance variables (data).
+- Methods (behavior).
+- Constructors (object initialization).
+
+Example:
+
+```
+class Car {
+
+    String brand;
+    String color;
+    int speed;
+
+    void start() {
+        System.out.println("Car started");
+    }
+
+    void accelerate() {
+        speed += 10;
+    }
+}
+```
+
+Here:
+
+- `Car` → Class.
+- `brand`, `color`, `speed` → Instance variables.
+- `start()`, `accelerate()` → Methods.
+
+## **3. What is an Object?**
+
+An object is an instance of a class.
+
+Example:
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        Car car1 = new Car();
+
+        car1.brand = "BMW";
+        car1.color = "Black";
+        car1.speed = 100;
+
+        Car car2 = new Car();
+
+        car2.brand = "Audi";
+        car2.color = "White";
+        car2.speed = 80;
+    }
+}
+```
+
+**Important points:**
+
+- Multiple objects can be created from one class.
+- Each object has its own instance variables.
+- Objects can invoke methods defined in their class.
+
+[What is an Object in Java? - DEV Community](https://images.openai.com/static-rsc-4/bVk3QzvP8tPMbte9giJfKFOIL-iM5Kgg8s8MvEY2QZdHCGeesyqyjz-RWR5piRnZm7vo7Okl6um_BHfER1-rH-ILAkvG-MB9l2oThS473vmi1bTfPPIhoEsTCoOyOCy5xgMVoie4zbnBv_dZXMMO-3TVbT-R7TqIHFlmaDWe0CE?purpose=inline)
+
+[dev.to](https://dev.to/vidya_cdd37fca763a53a10e2/what-is-an-object-in-java-2f81?utm_source=chatgpt.com)
+
+## **4. Object Creation in Java**
+
+Consider:
+
+```
+Car car1 = new Car();
+```
+
+| Component | Explanation              |
+| --------- | ------------------------ |
+| `Car`     | Reference variable type  |
+| `car1`    | Reference variable       |
+| `new`     | Object creation operator |
+| `Car()`   | Constructor invocation   |
+
+**Memory concept:**
+
+- Objects are generally allocated in heap memory.
+- Reference variables declared inside methods are stored in stack frames.
+- A reference variable holds a reference to an object, not the entire object itself.
+
+## **5. Instance Variables and Local Variables**
+
+| Instance variables                       | Local variables                      |
+| ---------------------------------------- | ------------------------------------ |
+| Declared inside a class, outside methods | Declared inside methods or blocks    |
+| Belong to an object                      | Belong to the method/block execution |
+| Get default values                       | Must be initialized before use       |
+| Have object-level lifetime               | Exist during their scope             |
+
+Example:
+
+```
+class Student {
+
+    int age; // Instance variable
+
+    void display() {
+
+        int marks = 90; // Local variable
+
+        System.out.println(age);
+        System.out.println(marks);
+    }
+}
+```
+
+## **6. Default Values in Java**
+
+Instance variables receive default values automatically.
+
+| Data type         | Default value |
+| ----------------- | ------------- |
+| int               | 0             |
+| long              | 0L            |
+| float             | 0.0f          |
+| double            | 0.0d          |
+| boolean           | false         |
+| char              | `'\u0000'`    |
+| Object references | null          |
+
+Note: Local variables do not receive automatic default values.
+
+## **7. What is a Constructor?**
+
+A constructor initializes an object when it is created.
+
+Example:
+
+```
+class Employee {
+
+    int id;
+    String name;
+    double salary;
+
+    Employee(int id, String name, double salary) {
+
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+}
+```
+
+Object creation:
+
+```
+Employee e1 = new Employee(101, "Rahul", 45000);
+```
+
+### **Constructor characteristics**
+
+1. Constructor name must match the class name.
+2. It has no return type, not even `void`.
+3. It is invoked during object creation.
+4. Constructors can be overloaded.
+5. Constructors are not inherited.
+
+### **Types of constructors**
+
+**1. No-argument constructor**
+
+```
+Employee() {
+    id = 101;
+    name = "Rahul";
+}
+```
+
+**2. Parameterized constructor**
+
+```
+Employee(int id, String name) {
+    this.id = id;
+    this.name = name;
+}
+```
+
+**Important:** If you don't declare any constructor, Java provides a default no-argument constructor. Once you declare a constructor, Java does not automatically provide that default constructor.
+
+## **8. What is the&#x20;**`this`**&#x20;keyword?**
+
+`this` refers to the current object.
+
+Example:
+
+```
+class Employee {
+
+    int id;
+
+    Employee(int id) {
+        this.id = id;
+    }
+}
+```
+
+Here:
+
+- `this.id` → Instance variable.
+- `id` → Constructor parameter.
+
+Other uses of `this` include:
+
+- Calling another constructor using `this()`.
+- Calling current class methods.
+- Passing the current object as an argument.
+
+## **9. Class vs Object**
+
+| Class                          | Object                       |
+| ------------------------------ | ---------------------------- |
+| Blueprint                      | Instance of a class          |
+| Logical definition             | Runtime entity               |
+| Defines properties and methods | Holds actual state           |
+| Declared using `class`         | Commonly created using `new` |
+
+Example:
+
+- Class → Employee.
+- Objects → Employee 1, Employee 2, Employee 3.
+
+## **10. Important Interview Questions**
+
+Prepare these questions before moving to Day 2.
+
+1. What is OOP?
+2. What is the difference between a class and an object?
+3. What happens internally when you use `new`?
+4. Where are objects stored in Java?
+5. What is the difference between instance and local variables?
+6. What are constructors?
+7. Can constructors be overloaded?
+8. Can constructors be inherited?
+9. What happens if we don't define a constructor?
+10. What is the purpose of the `this` keyword?
+11. Can we create multiple objects from the same class?
+12. What is the difference between a reference variable and an object?
+
+## **11. Practice Problems**
+
+| Level     | Exercise                                                            |
+| --------- | ------------------------------------------------------------------- |
+| Easy      | Create a Student class with name, roll number and marks.            |
+| Easy      | Create a Car class with start and stop methods.                     |
+| Medium    | Create an Employee class with a parameterized constructor.          |
+| Medium    | Create a BankAccount class with deposit and withdrawal methods.     |
+| Challenge | Create an Employee Management application with salary calculations. |
+
+## **12. Quick Revision – Remember These**
+
+**Day 1 key takeaways**
+
+- Class = Blueprint.
+- Object = Instance of a class.
+- `new` = Creates an object.
+- Constructor = Initializes an object.
+- `this` = Refers to the current object.
+- Instance variables = Object-level data.
+- Local variables = Method/block-level data.
+- Heap = Where Java objects are generally allocated.
+- Stack frame = Holds method execution data, including local variables and references.
+
+
